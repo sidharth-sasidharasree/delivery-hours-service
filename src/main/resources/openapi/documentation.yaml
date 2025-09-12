@@ -1,0 +1,28 @@
+openapi: 3.0.1
+info:
+  title: Delivery Hours Service API
+  version: 1.0.0
+paths:
+  /delivery-hours:
+    get:
+      summary: Get merged delivery hours
+      parameters:
+        - name: venue_id
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: city_slug
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+        '400':
+          description: Invalid request
+        '404':
+          description: Not found
+        '500':
+          description: Internal server error
